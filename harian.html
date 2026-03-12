@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Daftar Kegiatan Harian</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#f4f6f9;
+    text-align:center;
+    padding:40px;
+}
+
+.container{
+    width:400px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h1{
+    color:#333;
+}
+
+input{
+    width:70%;
+    padding:8px;
+}
+
+button{
+    padding:8px 12px;
+    background:#28a745;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#218838;
+}
+
+ul{
+    list-style:none;
+    padding:0;
+}
+
+li{
+    background:#eee;
+    padding:10px;
+    margin-top:8px;
+    display:flex;
+    justify-content:space-between;
+    border-radius:5px;
+}
+
+.selesai{
+    text-decoration:line-through;
+    color:gray;
+}
+
+.hapus{
+    background:red;
+    border:none;
+    color:white;
+    padding:5px 8px;
+    border-radius:4px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📋 Daftar Kegiatan Harian</h1>
+
+<input type="text" id="kegiatan" placeholder="Masukkan kegiatan">
+<button onclick="tambahKegiatan()">Tambah</button>
+
+<ul id="listKegiatan"></ul>
+
+</div>
+
+<script>
+
+function tambahKegiatan(){
+
+    let input = document.getElementById("kegiatan");
+    let kegiatan = input.value;
+
+    if(kegiatan==""){
+        alert("Kegiatan tidak boleh kosong");
+        return;
+    }
+
+    let ul = document.getElementById("listKegiatan");
+
+    let li = document.createElement("li");
+
+    li.innerHTML = `
+        <span onclick="selesai(this)">${kegiatan}</span>
+        <button class="hapus" onclick="hapus(this)">X</button>
+    `;
+
+    ul.appendChild(li);
+
+    input.value="";
+}
+
+function selesai(element){
+    element.classList.toggle("selesai");
+}
+
+function hapus(element){
+    element.parentElement.remove();
+}
+
+</script>
+
+</body>
+</html>
